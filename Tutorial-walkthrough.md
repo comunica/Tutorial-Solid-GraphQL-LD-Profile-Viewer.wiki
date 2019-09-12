@@ -163,7 +163,95 @@ to get the `name` and `image`. If the query succeeds, the results will be render
 
 #### 3.3. Viewing Your Profile
 
-TODO
+In this step, we are going to modify our hardcoded query source, and make it so that this automatically becomes the profile of the logged in user. We will also add an input field in which you can enter a custom profile to show.
+
+Before we can do this, we will have to modify our app structure a bit so that it can maintain a state. For this, we will convert our App from a _functional component_ into a _class-based component_.
+This can be done by converting our function into the following:
+
+```jsx
+class App extends React.Component {
+  render() {
+    // Original function contents go here
+  }
+}
+```
+
+Try out your app again after this change, as it should be functionally the same.
+
+Next, we will maintain the state about an _active profile_, and a _profile that manually entered_.
+For this, we add the following field into our class:
+
+```jsx
+class App extends React.Component {
+  state = { profileInput: '', activeProfile: '' };
+  // ...
+}
+```
+
+We are also going to override React's the `componentDidUpdate` method to trigger a state change when someone has logged in:
+
+```jsx
+class App extends React.Component {
+  // ...
+  componentDidUpdate(prevProps) {
+    const { webId } = this.props;
+    if (webId && webId !== prevProps.webId)
+      this.setState({ profileInput: webId });
+  }
+  // ...
+}
+```
+
+Next, we add a helper method to update the state to show the profile of a given person:
+
+```jsx
+class App extends React.Component {
+  // ...
+  viewProfile(profile) {
+    this.setState({ profileInput: profile, activeProfile: profile });
+  }
+  // ...
+}
+```
+
+Now we can add a profile input field to our `render()` method:
+
+```jsx
+render() {
+  const { profileInput, activeProfile } = this.state;
+  return (
+    <div>
+    // ...
+        <p>
+          <label htmlFor="profile">Profile:</label>
+          <input id="profile" value={profileInput}
+                 onChange={e => this.setState({ profileInput: e.target.value })}/>
+          <button onClick={() => this.viewProfile(profileInput)}>View</button>
+        </p>
+    // ...
+    </div>
+  );
+}
+```
+
+One final change that is needed, is to update the `GraphQlLdProvider` component to use our `activeProfile` as source:
+
+```jsx
+render() {
+  const { profileInput, activeProfile } = this.state;
+  return (
+    <div>
+    // ...
+        {activeProfile &&
+        <GraphQlLdProvider sources={[ activeProfile ]}>
+          // Keep the existing contents of this tag as-is.
+        </GraphQlLdProvider>}
+    </div>
+  );
+}
+```
+
+If you now view your app, you should be able to see the profile of yourself, and select any other profile to show by entering one in the input field.
 
 ### 4. Linking Friends
 
