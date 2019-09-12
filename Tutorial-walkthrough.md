@@ -24,7 +24,24 @@ You will need the following to follow this tutorial:
 
 ### 1. Creating a React app
 
-TODO
+Initializing a React project is very easy.
+Assuming you have Node.js installed, you can execute the following command:
+
+```bash
+npx create-react-app profile-viewer-graphql-ld
+```
+
+This will create an npm project in the `profile-viewer-graphql-ld` directory with all the required dependencies, and it install them.
+
+After that, you can enter the directory and start a live development Webserver to look at the newly initialized app:
+
+```bash
+cd profile-viewer-graphql-ld
+npm start # or yarn start 
+```
+
+This should open a new tab in your browser for http://localhost:3000/.
+If you see a spinning React icon, then everything is working as intended.
 
 ### 2. Enabling Authentication
 
