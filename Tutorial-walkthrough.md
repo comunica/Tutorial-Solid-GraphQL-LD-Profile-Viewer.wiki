@@ -115,7 +115,7 @@ npm install solid-react-graphql-ld graphql-tag
 
 Next, we will add two React components that will allow us to render HTML based on a given GraphQL-LD query:
 
-* `GraphQlLdProvider`: Initializes a GraphQL-LD query engine based on a list of sources to query from. _Optionally, you can [configure a custom JSON-LD context](https://github.com/rubensworks/solid-react-graphql-ld.js#query-component) for converting GraphQL fields to URIs, by default we use [`@solid/context`](https://www.npmjs.com/package/@solid/context))._
+* `GraphQlLdProvider`: Initializes a GraphQL-LD query engine based on a list of sources to query from. _Optionally, you can [configure a custom JSON-LD context](https://github.com/rubensworks/solid-react-graphql-ld.js#query-component) for converting GraphQL fields to URIs, by default we use [`@solid/context`](https://www.npmjs.com/package/@solid/context)._
 * `Query`: Executes a given `query` and renders an HTML component based on the results.
 
 First, add the following imports to the top of your `App.js` file:
