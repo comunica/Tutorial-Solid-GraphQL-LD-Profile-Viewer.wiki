@@ -269,4 +269,45 @@ If you now view your app, you should be able to see the profile of yourself, and
 
 ### 4. Linking Friends
 
-TODO
+In this final part of the tutorial, we will modify our query so that it also shows our friends,
+and we will make it so that you can click on friends to show their profile.
+
+For this, let's update our query to the following:
+
+```jsx
+<Query
+  query={gql`query @single(scope: all) {
+    name
+    image
+    friends @plural {
+      id
+      name @optional
+    }
+  }`}
+>
+```
+
+This query will retrieve all friends, and return their id and name if they have one.
+
+Next, we add the following to the HTML child of our `Query` component:
+```jsx
+<dl>
+  // ...
+  <dd>
+    <ul>
+      {
+        data.friends && data.friends.map(friend =>
+          <li key={friend.id}>
+            <button onClick={() => this.viewProfile(friend.id)}>
+              {friend.name || friend.id}
+            </button>
+          </li>)
+      }
+    </ul>
+  </dd>
+</dl>
+```
+
+This will iterate over all friends, and show them in a list, together with a button that will cause their profile to be shown.
+
+You (should) now have a fully functional Solid profile viewer! Feel free to modify the GraphQL-LD query by adding more fields to show from your profile. The default [context](https://github.com/solid/context/blob/master/context.json) lists all available fields, and [the graphql-to-sparql README](https://github.com/rubensworks/graphql-to-sparql.js) shows all possible GraphQL-LD features.
