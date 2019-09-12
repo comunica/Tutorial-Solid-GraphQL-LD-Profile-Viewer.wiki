@@ -70,7 +70,7 @@ Next, let's actually add those components into our app by modifying our `App()` 
 
 ```jsx
 import React from 'react';
-import { LoggedIn, LoggedOut, AuthButton, Value } from '@solid/react';
+import { LoggedIn, LoggedOut, AuthButton } from '@solid/react';
 import './App.css';
 
 function App() {
@@ -79,7 +79,7 @@ function App() {
       <h1>Profile viewer</h1>
       <p>
         <LoggedOut>You are not logged in.</LoggedOut>
-        <LoggedIn>You are logged in as <Value src="user.name"/>.</LoggedIn>
+        <LoggedIn>You are logged in.</LoggedIn>
         <AuthButton popup="popup.html"/>
       </p>
     </div>
