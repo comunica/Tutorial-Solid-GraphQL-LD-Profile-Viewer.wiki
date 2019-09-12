@@ -98,7 +98,7 @@ In this part, we will implement the logic for extracting parts of a Solid profil
 
 #### 3.1. Adding Dependencies
 
-In this tutorial, we will use [GraphQL-LD](https://github.com/rubensworks/graphql-ld.js] queries to extract data from profiles.
+In this tutorial, we will use [GraphQL-LD](https://github.com/rubensworks/graphql-ld.js) queries to extract data from profiles.
 
 For this, we need to add two dependencies to our app: 
 
