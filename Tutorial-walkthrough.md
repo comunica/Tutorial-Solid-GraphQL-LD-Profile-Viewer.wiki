@@ -10,6 +10,7 @@ _This profile viewer is equivalent to the [LDflex-based profile viewer](https://
 
 You will need the following to follow this tutorial:
 
+* A Solid account. (follow [this tutorial](https://github.com/comunica/Tutorial-Solid-Getting-Started/wiki/Tutorial-walkthrough) if you don't have one yet)
 * [git](https://git-scm.com/)
 * [Node.js](https://nodejs.org/en/) (version 10.0 or higher)
 * Any kind of editor that be used to edit JavaScript files.
