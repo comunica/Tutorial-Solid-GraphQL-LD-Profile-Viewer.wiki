@@ -234,7 +234,7 @@ render() {
 }
 ```
 
-One final change that is needed, is to update the `GraphQlLdProvider` component to use our `activeProfile` as source:
+One more change that is needed, is to update the `GraphQlLdProvider` component to use our `activeProfile` as source:
 
 ```jsx
 render() {
@@ -249,6 +249,20 @@ render() {
     </div>
   );
 }
+```
+
+Finally, we will modify our App so that it is always aware of the current WebID. For this, we can use the `withWebId` wrapper function of the Solid React components.
+
+For this, first import `withWebId`:
+
+```jsx
+import { LoggedIn, LoggedOut, AuthButton, Value, withWebId } from '@solid/react';
+```
+
+Then, at the end of your file, remove `export default App;` and replace it with:
+
+```jsx
+export default withWebId(App);
 ```
 
 If you now view your app, you should be able to see the profile of yourself, and select any other profile to show by entering one in the input field.
