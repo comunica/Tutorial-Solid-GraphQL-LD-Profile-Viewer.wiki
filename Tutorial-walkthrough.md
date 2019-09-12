@@ -45,7 +45,51 @@ If you see a spinning React icon, then everything is working as intended.
 
 ### 2. Enabling Authentication
 
-TODO
+In this step, we are going to make it possible to log into the app using a Solid account.
+
+For this, we can use some of the pre-existing React components for Solid, which are available in the [`@solid/react`](https://github.com/solid/react-components/) package.
+Let's add this package as a dependency by running:
+
+```bash
+npm install @solid/react
+```
+
+We are going to use the following [authentication components](https://github.com/solid/react-components/#%EF%B8%8F-authentication):
+
+* `LoggedOut`: Renders HTML only if you are _not_ logged in.
+* `LoggedIn`: Renders HTML only if you _are_ logged in.
+* `AuthButton`: Shows a login/logout button.
+
+Note that the `AuthButton` requires a separate [login popup file](https://solid.github.io/solid-auth-client/dist/popup.html) to be added to your project, which you can add to your `public/` folder under the name `popup.html`. The following UNIX command should do the trick:
+
+```bash
+curl https://solid.github.io/solid-auth-client/dist/popup.html > public/popup.html
+```
+
+Next, let's actually add those components into our app by modifying our `App()` function in `App.js` to the following:
+
+```jsx
+import React from 'react';
+import { LoggedIn, LoggedOut, AuthButton, Value } from '@solid/react';
+import './App.css';
+
+function App() {
+  return (
+    <div>
+      <h1>Profile viewer</h1>
+      <p>
+        <LoggedOut>You are not logged in.</LoggedOut>
+        <LoggedIn>You are logged in as <Value src="user.name"/>.</LoggedIn>
+        <AuthButton popup="popup.html"/>
+      </p>
+    </div>
+  );
+}
+
+export default App;
+```
+
+After this, you should be able to log in and out within your app.
 
 ### 3. Viewing Profile
 
