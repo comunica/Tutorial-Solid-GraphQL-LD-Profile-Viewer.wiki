@@ -18,7 +18,7 @@ You will need the following to follow this tutorial:
 
 ## Steps
 
-1. [Creating a React app](#1-creating-a-solid-account)
+1. [Creating a React app](#1-creating-a-react-app)
 2. [Enabling Authentication](#2-enabling-authentication)
 3. [Viewing Profile](#3-viewing-profile)
 4. [Linking Friends](#4-linking-friends)
